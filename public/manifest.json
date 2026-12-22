@@ -1,0 +1,24 @@
+{
+  "name": "To‘yPro — Wedding & Event Studio",
+  "short_name": "To‘yPro",
+  "description": "Har bir unutilmas kun — mukammal reja bilan. To‘y, nikoh, yubiley va tadbirlarni rejalashtirish platformasi.",
+  "start_url": "/overview",
+  "display": "standalone",
+  "background_color": "#F7F4EE",
+  "theme_color": "#352D29",
+  "orientation": "portrait-primary",
+  "lang": "uz",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "Yangi to‘y", "short_name": "To‘y", "url": "/events" },
+    { "name": "Mehmonlar", "short_name": "Mehmonlar", "url": "/guests" },
+    { "name": "Budjet", "short_name": "Budjet", "url": "/budget" }
+  ]
+}
