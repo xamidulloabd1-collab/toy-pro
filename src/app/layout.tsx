@@ -5,12 +5,12 @@ import { Toaster } from 'sonner';
 import { Providers } from './providers';
 
 const serif = Cormorant_Garamond({
-  subsets: ['latin', 'cyrillic'],
+  subsets: ['latin'],
   weight: ['300', '400', '500', '600', '700'],
   variable: '--font-serif',
 });
 const sans = DM_Sans({
-  subsets: ['latin', 'cyrillic'],
+  subsets: ['latin'],
   weight: ['400', '500', '700'],
   variable: '--font-sans',
 });
@@ -39,7 +39,6 @@ export const metadata: Metadata = {
     apple: [
       { url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
     ],
-    shortcut: "/favicon.svg",
   },
   openGraph: {
     title: "To‘yPro — Har bir unutilmas kun",

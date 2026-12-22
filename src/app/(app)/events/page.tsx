@@ -69,7 +69,11 @@ export default function EventsPage() {
 
   const handleDelete = async (ev: EventRecord) => {
     if (!confirm(`${ev.title} — ${t.common.delete}?`)) return;
-    await db.transaction('rw', db.events, db.guests, db.seatingTables, db.expenses, db.vendors, db.timelines, db.checklists, db.invitations, async () => {
+    const tables = [
+      db.events, db.guests, db.seatingTables, db.expenses,
+      db.vendors, db.timelines, db.checklists, db.invitations,
+    ];
+    await db.transaction('rw', tables, async () => {
       await db.events.delete(ev.id);
       await db.guests.where('eventId').equals(ev.id).delete();
       await db.seatingTables.where('eventId').equals(ev.id).delete();

@@ -12,11 +12,21 @@ import {
   ChecklistIcon, DocumentIcon, AnalyticsIcon, SettingsIcon,
 } from '@/components/brand/icons';
 
-const ICONS = {
-  overview: OverviewIcon, events: EventCalendarIcon, guests: GuestIcon,
-  invitations: EnvelopeIcon, seating: SeatingIcon, budget: BudgetIcon,
-  vendors: VendorIcon, timeline: TimelineIcon, checklist: ChecklistIcon,
-  documents: DocumentIcon, analytics: AnalyticsIcon, settings: SettingsIcon,
+type IconComponent = React.ComponentType<{ size?: number; className?: string }>;
+
+const ICONS: Record<string, IconComponent> = {
+  overview: OverviewIcon,
+  events: EventCalendarIcon,
+  guests: GuestIcon,
+  invitations: EnvelopeIcon,
+  seating: SeatingIcon,
+  budget: BudgetIcon,
+  vendors: VendorIcon,
+  timeline: TimelineIcon,
+  checklist: ChecklistIcon,
+  documents: DocumentIcon,
+  analytics: AnalyticsIcon,
+  settings: SettingsIcon,
 };
 
 const HREFS: Record<string, string> = {
@@ -33,7 +43,7 @@ export function Sidebar() {
   const { sidebarOpen, toggleSidebar } = useAppStore();
   const { user, logout } = useAuthStore();
 
-  const navKeys = Object.keys(HREFS) as Array<keyof typeof HREFS>;
+  const navKeys = Object.keys(HREFS);
 
   const handleLogout = () => {
     if (!confirm('Chiqishni tasdiqlaysizmi?')) return;
@@ -63,7 +73,7 @@ export function Sidebar() {
 
       <nav className="flex-1 overflow-y-auto p-3 space-y-1">
         {navKeys.map((key, idx) => {
-          const Icon = ICONS[key];
+          const Icon = ICONS[key] || OverviewIcon;
           const label = (t.nav as Record<string, string>)[key] || key;
           const active = pathname.startsWith(HREFS[key]);
           return (
